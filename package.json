@@ -4,17 +4,15 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "tsc -b && vite build",
-    "lint": "eslint .",
-    "format": "prettier --write",
-    "format:check": "prettier . --check",
-    "test": "vitest",
-    "test:run": "vitest run",
-    "preview": "vite preview",
-    "check": "npm run format:check && npm run list && npm run test:run && npm run build",
-    "format": "prettier . --write",
-    "format:check": "prettier . --check"
+  "dev": "vite",
+  "build": "tsc -b && vite build",
+  "lint": "eslint .",
+  "format": "prettier . --write",
+  "format:check": "prettier . --check",
+  "test": "vitest",
+  "test:run": "vitest run",
+  "preview": "vite preview",
+  "check": "npm run format:check && npm run lint && npm run test:run && npm run build"
   },
   "dependencies": {
     "@fontsource/barlow-condensed": "^5.3.0",
