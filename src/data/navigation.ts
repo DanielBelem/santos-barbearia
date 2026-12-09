@@ -1,23 +1,23 @@
 export type NavigationItem = {
   label: string;
-  href: `#${string}`;
+  href: `/#${string}`;
 };
 
 export const navigationItems = [
   {
     label: 'Início',
-    href: '#inicio',
+    href: '/#inicio',
   },
   {
     label: 'Serviços',
-    href: '#servicos',
+    href: '/#servicos',
   },
   {
     label: 'Profissionais',
-    href: '#equipa',
+    href: '/#equipa',
   },
   {
     label: 'Contactos',
-    href: '#contactos',
+    href: '/#contactos',
   },
 ] satisfies readonly NavigationItem[];
