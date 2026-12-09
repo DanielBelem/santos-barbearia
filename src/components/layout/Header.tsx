@@ -1,18 +1,12 @@
 import { useEffect, useState } from 'react';
 import { siteConfig } from '../../config/site';
 import { navigationItems } from '../../data/navigation';
-import { buildWhatsAppUrl } from '../../utils/contact';
 import { CtaLink } from '../ui/CtaLink';
 import { Logo } from '../ui/Logo';
 import { Container } from './Container';
 
 export function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-
-  const whatsappUrl = buildWhatsAppUrl(
-    siteConfig.phoneInternational,
-    siteConfig.whatsappMessage,
-  );
 
   useEffect(() => {
     function handleKeyDown(event: KeyboardEvent) {
