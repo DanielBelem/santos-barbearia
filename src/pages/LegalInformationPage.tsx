@@ -9,30 +9,22 @@ export function LegalInformationPage() {
   const { disputeResolution, privacy } = legalConfig;
 
   const headingClass = 'font-display text-center text-3xl text-ink';
-  const contentClass = 'mt-4 space-y-3 text-left leading-7 text-smoke';
+  const contentClass = 'mt-4 space-y-1 text-left leading-7 text-smoke';
   const linkClass = 'underline underline-offset-4 hover:text-ink';
   const { openPreferences } = useConsent();
 
   return (
-    <main className="bg-paper py-16 sm:py-16">
+    <main className="bg-paper py-8 sm:py-16">
       <Container className="mx-auto max-w-4xl">
         <SectionHeading as="h1" eyebrow={''} title="Informações Legais" centered />
 
-        <div className="mx-auto mt-12 max-w-3xl space-y-12">
+        <div className="mx-auto mt-12 max-w-3xl space-y-8">
           <section id="identificacao" className="scroll-mt-24">
             <h2 className={headingClass}>Identificação do Prestador de Serviços</h2>
 
             <div className={contentClass}>
               <p>
                 <strong>Nome comercial:</strong> {siteConfig.name}
-              </p>
-
-              <p>
-                <strong>Nome fiscal:</strong> {legalConfig.legalName || 'Por confirmar'}
-              </p>
-
-              <p>
-                <strong>NIF:</strong> {legalConfig.taxId || 'Por confirmar'}
               </p>
 
               <p>
@@ -45,7 +37,7 @@ export function LegalInformationPage() {
                 <a href={`tel:+${siteConfig.phoneInternational}`} className={linkClass}>
                   {siteConfig.phoneDisplay}
                 </a>
-                {' — Chamada para rede móvel nacional.'}
+                {' - Chamada para rede móvel nacional.'}
               </p>
 
               <p>

@@ -40,7 +40,7 @@ export function ConsentProtectedMap({ children }: ConsentProtectedMapProps) {
       <button
         type="button"
         onClick={acceptOptional}
-        className="border-ink bg-paper text-ink hover:bg-ink mt-6 border px-6 py-3 text-sm font-semibold transition-colors hover:text-white"
+        className="border-ink bg-paper text-ink hover:bg-ink rounded-full mt-6 border px-6 py-3 text-sm font-semibold transition-colors hover:text-white"
       >
         Autorizar Google Maps
       </button>

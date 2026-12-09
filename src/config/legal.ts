@@ -1,7 +1,5 @@
 export const legalConfig = {
-  legalName: 'Magal Abreu', // TODO: Confirmar nome fiscal do prestador
-  taxId: 'NIF ou NIPC', // TODO: Confirmar NIF ou NIPC
-  email: 'email da barbershop', // TODO: Confirmar email oficial
+  email: 'SantosBarbearia.sm@gmail.com', // TODO: Confirmar email oficial
 
   complaintsBookUrl: 'https://www.livroreclamacoes.pt/',
 
