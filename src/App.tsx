@@ -1,23 +1,35 @@
-import { Footer } from './components/layout/Footer';
+import { Navigate, Route, Routes, useLocation } from 'react-router';
+import { useEffect } from 'react';
+
 import { Header } from './components/layout/Header';
-import { AboutSection } from './sections/AboutSection';
-import { HeroSection } from './sections/HeroSection';
-import { LocationSection } from './sections/LocationSection';
-import { ServicesSection } from './sections/ServicesSection';
-import { TeamSection } from './sections/TeamSection';
+import { Footer } from './components/layout/Footer';
+
+import { HomePage } from './pages/HomePage';
+import { LegalInformationPage } from './pages/LegalInformationPage';
 
 function App() {
+  const { pathname, hash } = useLocation();
+
+  useEffect(() => {
+    if (hash) {
+      document.getElementById(hash.slice(1))?.scrollIntoView();
+      return;
+    }
+
+    window.scrollTo(0, 0);
+  }, [pathname, hash]);
+
   return (
     <>
       <Header />
 
-      <main id="conteudo-principal">
-        <HeroSection />
-        <AboutSection />
-        <ServicesSection />
-        <TeamSection />
-        <LocationSection />
-      </main>
+      <Routes>
+        <Route path="/" element={<HomePage />} />
+
+        <Route path="/informacoes-legais" element={<LegalInformationPage />} />
+
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
 
       <Footer />
     </>

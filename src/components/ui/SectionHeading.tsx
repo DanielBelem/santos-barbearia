@@ -1,5 +1,6 @@
 type SectionHeadingProps = {
   id?: string;
+  as?: 'h1' | 'h2' | 'h3';
   eyebrow: string;
   title: string;
   description?: string;
@@ -9,6 +10,7 @@ type SectionHeadingProps = {
 
 export function SectionHeading({
   id,
+  as: Heading = 'h2',
   eyebrow,
   title,
   description,
@@ -25,14 +27,14 @@ export function SectionHeading({
         {eyebrow}
       </p>
 
-      <h2
+      <Heading
         id={id}
         className={`font-display text-4xl leading-tight text-balance sm:text-5xl ${
           inverted ? 'text-white' : 'text-ink'
         }`}
       >
         {title}
-      </h2>
+      </Heading>
 
       {description ? (
         <p

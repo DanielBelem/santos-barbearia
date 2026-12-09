@@ -42,6 +42,7 @@ export function LocationSection() {
                 <a href={telephoneUrl} className="transition-colors hover:text-white">
                   {siteConfig.phoneDisplay}
                 </a>
+                <p className="text-smoke text-xs">Chamada para rede móvel nacional.</p>
               </p>
 
               <p>
@@ -50,13 +51,6 @@ export function LocationSection() {
                     {line}
                   </span>
                 ))}
-              </p>
-
-              <p>
-                {/*<a
-                  href={`mailto:${siteConfig.email}`}
-                  className="transition-colors hover:text-white"
-                ></a>*/}
               </p>
             </address>
 
