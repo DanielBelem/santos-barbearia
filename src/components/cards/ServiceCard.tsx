@@ -2,10 +2,9 @@ import type { Service } from '../../data/services';
 
 type ServiceCardProps = {
   service: Service;
-  position: number;
 };
 
-export function ServiceCard({ service, position: _position }: ServiceCardProps) {
+export function ServiceCard({ service }: ServiceCardProps) {
   return (
     <article className="px-6 py-8 text-center">
       <div className="mx-auto grid size-16 place-items-center overflow-hidden rounded-full border border-white/30 bg-white">

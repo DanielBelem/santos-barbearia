@@ -1,11 +1,10 @@
 import { Container } from '../components/layout/Container';
 import { CtaLink } from '../components/ui/CtaLink';
 import { siteConfig } from '../config/site';
-import { buildTelephoneUrl, buildWhatsAppUrl } from '../utils/contact';
+import { buildWhatsAppUrl } from '../utils/contact';
+import { ConsentProtectedMap } from '../components/consent/consentProtectedMap';
 
 export function LocationSection() {
-  const telephoneUrl = buildTelephoneUrl(siteConfig.phoneInternational);
-
   const whatsappUrl = buildWhatsAppUrl(
     siteConfig.phoneInternational,
     siteConfig.whatsappMessage,
@@ -39,10 +38,13 @@ export function LocationSection() {
               </p>
 
               <p>
-                <a href={telephoneUrl} className="transition-colors hover:text-white">
+                <a href={`tel:+${siteConfig.phoneInternational}`}>
                   {siteConfig.phoneDisplay}
                 </a>
-                <p className="text-smoke text-xs">Chamada para rede móvel nacional.</p>
+
+                <span className="block text-xs text-white/60">
+                  Chamada para rede móvel nacional.
+                </span>
               </p>
 
               <p>
@@ -70,15 +72,16 @@ export function LocationSection() {
           </div>
           <div className="flex flex-col">
             <div className="group relative min-h-96 overflow-hidden border border-white/10">
-              <iframe
-                title="Mapa da Santos Barbearia"
-                src={mapEmbedUrl}
-                loading="lazy"
-                className="h-full w-full border-none opacity-95 contrast-[0.92] grayscale"
-                allowFullScreen
-                referrerPolicy="no-referrer-when-downgrade"
-              />
-
+              <ConsentProtectedMap>
+                <iframe
+                  title="Mapa da Santos Barbearia"
+                  src={mapEmbedUrl}
+                  loading="lazy"
+                  className="h-full w-full border-none opacity-95 contrast-[0.92] grayscale"
+                  allowFullScreen
+                  referrerPolicy="no-referrer-when-downgrade"
+                />
+              </ConsentProtectedMap>
               <div className="pointer-events-none absolute inset-0 bg-black/15" />
             </div>
 

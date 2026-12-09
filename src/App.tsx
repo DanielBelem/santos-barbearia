@@ -4,6 +4,7 @@ import { useEffect } from 'react';
 import { Header } from './components/layout/Header';
 import { Footer } from './components/layout/Footer';
 
+import { CookieBanner } from './components/consent/cookieBanner';
 import { HomePage } from './pages/HomePage';
 import { LegalInformationPage } from './pages/LegalInformationPage';
 
@@ -32,6 +33,7 @@ function App() {
       </Routes>
 
       <Footer />
+      <CookieBanner />
     </>
   );
 }
