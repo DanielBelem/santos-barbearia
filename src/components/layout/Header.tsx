@@ -60,8 +60,8 @@ export function Header() {
         </nav>
 
         <div className="hidden lg:block">
-          <CtaLink href={whatsappUrl} target="_blank">
-            Marcar pelo WhatsApp
+          <CtaLink href={siteConfig.bookingURL} target="_blank">
+            Agendar Horário
           </CtaLink>
         </div>
 

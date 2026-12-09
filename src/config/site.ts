@@ -7,7 +7,6 @@ export type SiteConfig = {
   name: string;
   shortName: string;
   description: string;
-  url: string;
   //email: string;
   phoneDisplay: string;
   phoneInternational: string;
@@ -19,6 +18,7 @@ export type SiteConfig = {
     country: string;
   };
   openingHours: readonly string[];
+  bookingURL: string;
   googleMapsUrl: string;
   socialLinks: readonly SocialLink[];
 };
@@ -28,8 +28,7 @@ export const siteConfig = {
   shortName: 'Santos',
   description:
     'Cortes clássicos, estilo moderno e cuidados de barba em São Mamede de Infesta.',
-  url: 'https://santosbarbearia.pt',
-  //email: // email necessita confirmação
+  //email:
   phoneDisplay: '(+351) 913 135 742',
   phoneInternational: '351913135742',
   whatsappMessage: 'Olá! Gostaria de marcar um serviço.',
@@ -40,6 +39,7 @@ export const siteConfig = {
     country: 'Portugal',
   },
   openingHours: ['Segunda a sábado: 09:00–19:30', 'Domingo: encerrado'],
+  bookingURL : 'https://online.maapp.com.br/SantosBarbeariaSM',
   googleMapsUrl: 'https://maps.app.goo.gl/Nzo621sCiMb817hh8',
   socialLinks: [
     {

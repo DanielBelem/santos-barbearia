@@ -48,12 +48,11 @@ export function HeroSection() {
           />
 
           <div className="mt-10 flex flex-col items-center gap-4 sm:flex-row sm:items-stretch">
-            <CtaLink href={whatsappUrl} target="_blank" variant="light">
-              Marcar pelo WhatsApp
+            <CtaLink href={siteConfig.bookingURL} variant="light">
+              Reservar Horário
             </CtaLink>
-
-            <CtaLink href="#servicos" variant="outline-light">
-              Conhecer serviços
+            <CtaLink href={whatsappUrl} target="_blank" variant="outline-light">
+              Contactar via WhatsApp
             </CtaLink>
           </div>
         </div>
