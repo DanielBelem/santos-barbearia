@@ -2,21 +2,23 @@ import { Container } from '../components/layout/Container';
 import { SectionHeading } from '../components/ui/SectionHeading';
 import { legalConfig } from '../config/legal';
 import { siteConfig } from '../config/site';
+import { useConsent } from '../hooks/useConsent';
 
 export function LegalInformationPage() {
   const { address } = siteConfig;
   const { disputeResolution, privacy } = legalConfig;
 
-  const headingClass = 'font-display text-3xl text-ink';
-  const contentClass = 'mt-4 space-y-3 leading-7 text-smoke';
+  const headingClass = 'font-display text-center text-3xl text-ink';
+  const contentClass = 'mt-4 space-y-3 text-left leading-7 text-smoke';
   const linkClass = 'underline underline-offset-4 hover:text-ink';
+  const { openPreferences } = useConsent();
 
   return (
-    <main className="bg-paper py-16 sm:py-24">
-      <Container className="max-w-4xl">
-        <SectionHeading as="h1" eyebrow={siteConfig.name} title="Informações Legais" />
+    <main className="bg-paper py-16 sm:py-16">
+      <Container className="mx-auto max-w-4xl">
+        <SectionHeading as="h1" eyebrow={''} title="Informações Legais" centered />
 
-        <div className="mt-12 space-y-12">
+        <div className="mx-auto mt-12 max-w-3xl space-y-12">
           <section id="identificacao" className="scroll-mt-24">
             <h2 className={headingClass}>Identificação do Prestador de Serviços</h2>
 
@@ -236,39 +238,50 @@ export function LegalInformationPage() {
             <div className={contentClass}>
               <p>
                 Os cookies são pequenos ficheiros armazenados no dispositivo do utilizador
-                durante a navegação num website. Existem também outras tecnologias de
-                armazenamento local com finalidades semelhantes.
+                durante a navegação. Existem também outras tecnologias de armazenamento
+                local com finalidades semelhantes.
               </p>
 
               <h3 className="text-ink font-semibold">
-                Cookies e armazenamento necessário
+                Armazenamento estritamente necessário
               </h3>
 
               <p>
-                O armazenamento estritamente necessário pode ser utilizado para assegurar
-                o funcionamento do website e guardar as preferências de consentimento do
-                utilizador.
+                Este website utiliza armazenamento local para guardar as preferências de
+                consentimento do utilizador, evitando solicitar repetidamente a mesma
+                decisão.
+              </p>
+
+              <p>
+                As preferências são guardadas através da chave santos-barbearia:consent e
+                são consideradas válidas durante 180 dias, salvo alteração das mesmas ou
+                atualização da política de consentimento.
               </p>
 
               <h3 className="text-ink font-semibold">Cookies e conteúdos de terceiros</h3>
 
               <p>
-                O website integra o serviço Google Maps para apresentar a localização do
-                estabelecimento. Este serviço poderá utilizar cookies e tratar informações
-                técnicas relativas ao dispositivo e à navegação do utilizador.
+                O website integra o serviço Google Maps para apresentar a localização da
+                Santos Barbearia.
               </p>
 
               <p>
-                A utilização de cookies não estritamente necessários está sujeita ao
-                consentimento prévio do utilizador.
+                O mapa incorporado encontra-se bloqueado por defeito e apenas é carregado
+                após consentimento expresso do utilizador.
               </p>
 
               <p>
-                Para mais informações sobre o tratamento de dados e a utilização de
-                cookies pela Google, consulte:
+                Quando autorizado, o Google Maps poderá utilizar cookies e tratar dados
+                técnicos, nomeadamente o endereço IP e informações relativas ao
+                dispositivo e à navegação.
               </p>
 
-              <ul className="list-disc space-y-2 pl-5">
+              <p>
+                As finalidades e os períodos de conservação associados aos cookies de
+                terceiros dependem do serviço utilizado. Para mais informações, consulte:
+              </p>
+
+              <ul className="list-inside list-disc space-y-2">
                 <li>
                   <a
                     href={privacy.googlePrivacyUrl}
@@ -292,13 +305,33 @@ export function LegalInformationPage() {
                 </li>
               </ul>
 
-              <h3 className="text-ink font-semibold">Gestão de cookies</h3>
+              <h3 className="text-ink font-semibold">
+                Gestão e revogação do consentimento
+              </h3>
 
               <p>
-                O utilizador pode gerir ou eliminar os cookies através das definições do
-                seu navegador. A desativação de determinados cookies poderá afetar a
-                apresentação de conteúdos externos.
+                O utilizador pode aceitar, rejeitar ou alterar as suas preferências a
+                qualquer momento, sem comprometer o acesso às restantes funcionalidades do
+                website.
               </p>
+
+              <p>
+                A retirada do consentimento impede novos carregamentos do mapa incorporado
+                e não afeta a licitude do tratamento realizado anteriormente.
+              </p>
+
+              <p>
+                Os cookies anteriormente armazenados por terceiros podem ser eliminados
+                através das definições de privacidade do navegador.
+              </p>
+
+              <button
+                type="button"
+                onClick={openPreferences}
+                className="border-ink bg-paper text-ink hover:bg-ink mx-auto mt-4 block cursor-pointer rounded-full border px-6 py-3 text-sm font-semibold transition-colors hover:text-white"
+              >
+                Gerir Preferências de Cookies
+              </button>
             </div>
           </section>
 
