@@ -1,119 +1,63 @@
 # Santos Barbearia
 
-Website institucional desenvolvido para a **Santos Barbearia**, com foco em presença digital, apresentação dos profissionais, serviços, contactos e marcações através de WhatsApp.
+Website desenvolvido em regime freelance para a Santos Barbearia, em São Mamede de Infesta. Quem visita o site pode consultar o preçário, conhecer os profissionais e seguir diretamente para a plataforma de marcações da barbearia.
 
-O projeto foi desenvolvido como um trabalho freelance real, desde a recolha de requisitos e tratamento do conteúdo até à implementação responsive e publicação em produção.
+[Visitar o website ↗](https://santos-barbearia.netlify.app)
 
-## Live website
+![Pré-visualização do website da Santos Barbearia](./public/images/preview.png)
 
-[https://santosbarbearia.pt](https://santos-barbearia.netlify.app)
+## O projeto
 
-![Santos Barbearia website preview](./public/images/preview.png)
+O trabalho abrangeu a recolha de requisitos, a organização do conteúdo, o desenvolvimento da interface e a publicação do site. A página principal reúne a informação necessária para planear uma visita, desde o preço de um corte até ao horário e às indicações para chegar à barbearia.
 
-## Funcionalidades
+A marcação decorre na plataforma que a equipa já utiliza. O site encaminha o cliente para essa plataforma e disponibiliza o WhatsApp e o telefone para contacto direto.
 
-- Apresentação da barbearia e dos serviços disponíveis.
-- Cartões da equipa com perfis individuais em modal: fotografia, biografia e especialidades.
-- Contacto através de WhatsApp e telefone.
-- Morada, horários de funcionamento e mapa Google Maps incorporado.
-- Ligações para abrir a localização no Google Maps.
-- Layout adaptado a dispositivos móveis e desktop.
+## Experiência do cliente
 
-Os pedidos de marcação são encaminhados para o WhatsApp. O website não gere disponibilidade, reservas, pagamentos ou contas de utilizador.
+- **Serviços e preços.** O cliente pode explorar os serviços por categoria ou expandir o preçário para consultar os valores em conjunto. Os serviços com preço variável apresentam a indicação «Desde».
+- **Perfis da equipa.** Cada profissional tem um perfil com fotografia, biografia e especialidades. O perfil abre sobre a página, permitindo regressar à equipa sem perder o ponto de leitura.
+- **Localização e privacidade.** A morada, o horário e a ligação para obter direções estão disponíveis de imediato. O mapa incorporado só é carregado quando o visitante autoriza conteúdos externos.
 
-## Tecnologias
+## Implementação
 
-| Tecnologia | Utilização |
+A aplicação usa **React, TypeScript, Tailwind CSS e Vite**. O React Router gere a página principal e a página de informações legais. O conteúdo é servido como um site estático.
+
+| Decisão | Aplicação no projeto |
 | --- | --- |
-| React | Composição da interface e gestão do estado de interação |
-| TypeScript | Tipagem de propriedades, modelos de conteúdo e funções |
-| Tailwind CSS | Estilos, breakpoints e estados de interação |
-| HTML semântico | Estrutura da página, contactos e diálogo nativo |
-| Google Maps | Visualização da localização através de um iframe |
-
-## Arquitetura
-
-A aplicação separa a composição da página, os componentes reutilizáveis, os dados do negócio e as funções auxiliares.
-
-| Localização | Responsabilidade |
-| --- | --- |
-| `src/App.tsx` | Composição do cabeçalho, secções e rodapé |
-| `src/sections/` | Secções principais: início, apresentação, serviços, equipa e contactos |
-| `src/components/layout/` | Elementos estruturais, como `Header`, `Footer` e `Container` |
-| `src/components/ui/` | Elementos reutilizáveis, como `CtaLink`, `SectionHeading` e `ImageWithFallback` |
-| `src/components/cards/` | Apresentação de serviços e profissionais |
-| `src/components/team/` | Diálogo de apresentação de cada profissional |
-| `src/data/` | Conteúdo tipado dos serviços e da equipa |
-| `src/config/site.ts` | Contactos, morada, horários e configuração do estabelecimento |
-| `src/utils/contact.ts` | Construção dos URLs de contacto |
-| `public/images/` | Fotografias e imagens utilizadas na interface |
-
-### Estado e fluxo de dados
-
-O estado do perfil selecionado pertence a `TeamSection`. Ao selecionar um cartão, o componente atualiza o profissional ativo e passa os seus dados a `TeamProfileDialog`. Ao fechar o diálogo, a seleção regressa a `null`.
-
-Esta interação é local à secção da equipa e não necessita de uma biblioteca de estado global.
-
-### Decisões técnicas
-
-- **Conteúdo estático:** o âmbito atual é institucional. Manter os dados no código permite uma publicação simples, sem um serviço de backend ou base de dados para administrar.
-- **Modelos tipados:** os tipos `TeamMember` e `Service` definem os dados esperados pelos componentes. A lista da equipa utiliza `satisfies` para verificar a sua conformidade com o modelo.
-- **Componentes reutilizáveis:** elementos comuns centralizam a apresentação e reduzem duplicação entre secções.
-- **Configuração centralizada:** contactos e informação do estabelecimento podem ser atualizados sem procurar os mesmos valores em vários componentes.
-- **Diálogo nativo:** o perfil utiliza `<dialog>` e `showModal()`, aproveitando o comportamento modal disponibilizado pelo navegador.
-- **Navegação por âncoras:** as secções pertencem à mesma página; o âmbito atual não exige um router.
+| Conteúdo tipado | Os cartões e o preçário leem a mesma lista de serviços. Os preços são guardados em cêntimos e apresentados em euros com `Intl.NumberFormat('pt-PT')`. |
+| Configuração do negócio centralizada | A morada, o horário, os contactos e o destino das marcações estão reunidos em `src/config/site.ts`. |
+| Elementos nativos de HTML | O preçário usa `<details>` e `<summary>`. Os perfis usam `<dialog>` com `showModal()`, incluindo fecho pela tecla Escape. |
+| Consentimento partilhado | O banner e o mapa consultam o mesmo estado através de React Context. A preferência fica guardada em `localStorage` e expira ao fim de 180 dias. |
 
 ## Executar localmente
 
-É necessário ter Node.js e um gestor de pacotes compatíveis com o `package.json` e o lockfile do repositório.
-
-Depois de obter o código e abrir um terminal na raiz do projeto, consulte os scripts disponíveis:
-
-```bash
-npm run
-```
-
-Instale as dependências com:
+Com **Node.js 24.x** e **npm** instalados, executar na raiz do repositório:
 
 ```bash
 npm ci
-```
-
-Quando o `package.json` definir o script `dev`, inicia o servidor de desenvolvimento com:
-
-```bash
 npm run dev
 ```
 
-Abrir o endereço apresentado no terminal.
+Abrir o endereço indicado pelo Vite no terminal.
 
+## Testes e validação
 
-### Equipa
+```bash
+npm run check
+```
 
-Cada profissional inclui um identificador, nome, função, fotografia, texto alternativo, apresentação, biografia e lista de serviços.
+O comando verifica a formatação com Prettier, executa o ESLint e os testes com Vitest e, por fim, verifica os tipos de TypeScript e gera a versão de produção.
 
-### Serviços
+Os testes unitários em `src/utils/contact.test.ts` cobrem a normalização de números de telefone, a construção de ligações `tel:`, a codificação da mensagem de WhatsApp e a rejeição de um número vazio.
 
-`src/data/services.ts` atualiza os serviços apresentados pelos cartões. Alterações ao modelo devem ser refletidas no tipo `Service` e nos componentes que o utilizam.
+| Comando | Finalidade |
+| --- | --- |
+| `npm run test:run` | Executar os testes uma vez |
+| `npm run build` | Verificar os tipos e gerar os ficheiros de produção em `dist/` |
+| `npm run preview` | Servir localmente a última versão de produção gerada |
 
-### Imagens
+### Âmbito dos testes
 
-As imagens são referenciadas a partir de `/images/`. Ao substituir um ficheiro, verifica o enquadramento em mobile e desktop e otimiza o tamanho sem comprometer a legibilidade.
+O site tem um âmbito institucional e encaminha as marcações para uma plataforma externa. A lógica de negócio local é reduzida, e os testes automatizados atuais concentram-se na geração de ligações de contacto.
 
-## Acessibilidade e desempenho
-
-A implementação inclui elementos semânticos, nomes acessíveis para botões de perfil e de fecho, textos alternativos nas fotografias e um título para o mapa incorporado.
-
-O carregamento diferido é utilizado no mapa e em imagens fora da área inicial. A imagem principal tem prioridade de carregamento elevada, e algumas imagens têm dimensões explícitas para ajudar a estabilizar o layout.
-
-## Evolução prevista
-
-As seguintes melhorias são propostas de evolução e não funcionalidades dadas como concluídas:
-
-- [ ] Testes automatizados dos perfis, do preçário e das funções de contacto.
-- [ ] Integração contínua com verificação de tipos, lint, testes e build.
-- [ ] Medição de desempenho e otimização das imagens com base nos resultados.
-- [ ] Metadados de partilha e dados estruturados para pesquisa local.
-
-Um CMS ou sistema de reservas poderá ser considerado se surgir a necessidade de gerir conteúdo sem alterações ao código ou de disponibilizar marcações diretamente no website.
-
+A principal lacuna é a cobertura das interações da interface. A prioridade é testar o consentimento do mapa, verificando que o Google Maps só é carregado após autorização e que a escolha do visitante é respeitada em visitas posteriores.
